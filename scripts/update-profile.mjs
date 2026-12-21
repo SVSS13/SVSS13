@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency GitHub Profile Stats & Activity Updater
- * Fetches live profile/repository metrics via GitHub REST API,
- * generates adaptive dark/light SVG cards, and updates README markers.
+ * Zero-dependency Neon Cyberpunk GitHub Stats & Activity Updater
+ * Queries GitHub REST + GraphQL APIs, generates assets/stats-cyberpunk.svg
+ * (with glowing contribution heatmap + donut chart), and syncs README markers.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { HUD, esc, renderHudFrame, wrapSvg } from "./hud-theme.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -22,36 +23,19 @@ const HEADERS = {
 };
 
 const LANG_COLORS = {
-  TypeScript: "#3178C6",
-  JavaScript: "#F7DF1E",
-  Python: "#3572A5",
-  HTML: "#E34C26",
-  CSS: "#563D7C",
-  SCSS: "#C6538C",
-  Shell: "#89E051",
-  Dockerfile: "#384D54",
-  Java: "#B07219",
-  Kotlin: "#A97BFF",
-  R: "#198CE7",
-  "C++": "#F34B7D",
-  C: "#555555",
-  Go: "#00ADD8",
-  Rust: "#DEA584",
-  SQL: "#E38C00",
-  PLpgSQL: "#336790",
+  Python: "#38BDF8",
+  HTML: "#F43F5E",
+  TypeScript: "#3B82F6",
+  JavaScript: "#FACC15",
+  Kotlin: "#A855F7",
+  R: "#14B8A6",
+  CSS: "#C084FC",
+  Shell: "#22C55E",
+  Java: "#FB923C",
+  Others: "#00F5C4",
 };
 
-// Exclude noisy generated/notebook formats that skew byte-based language charts
 const EXCLUDED_LANGUAGES = new Set(["Jupyter Notebook", "Batchfile", "Makefile"]);
-
-function escapeXml(str = "") {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 function escapeMd(str = "") {
   return String(str).replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
@@ -66,132 +50,237 @@ async function ghFetch(endpoint) {
   return res.json();
 }
 
+async function fetchContributionsGraphQL() {
+  if (!TOKEN) return null;
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                contributionCount
+                date
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { ...HEADERS, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables: { login: USERNAME } }),
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
+  if (!cal) return null;
+  return cal;
+}
+
+/**
+ * Fallback contribution matrix derived from public events & repo push timestamps
+ * when running locally without a GITHUB_TOKEN.
+ */
+async function buildFallbackHeatmap(repos) {
+  const events = await ghFetch(`/users/${USERNAME}/events/public?per_page=100`).catch(() => []);
+  const dayCounts = new Map();
+  for (const ev of events) {
+    if (!ev.created_at) continue;
+    const key = ev.created_at.slice(0, 10);
+    dayCounts.set(key, (dayCounts.get(key) || 0) + 1);
+  }
+  for (const r of repos) {
+    if (!r.pushed_at) continue;
+    const key = r.pushed_at.slice(0, 10);
+    dayCounts.set(key, (dayCounts.get(key) || 0) + 2);
+  }
+
+  const weeks = [];
+  const today = new Date();
+  const totalDays = 21 * 7;
+  for (let w = 0; w < 21; w++) {
+    const days = [];
+    for (let d = 0; d < 7; d++) {
+      const offset = totalDays - 1 - (w * 7 + d);
+      const dt = new Date(today.getTime() - offset * 86400000);
+      const key = dt.toISOString().slice(0, 10);
+      const real = dayCounts.get(key) || 0;
+      days.push({ date: key, contributionCount: real });
+    }
+    weeks.push({ contributionDays: days });
+  }
+
+  return {
+    totalContributions: null,
+    weeks,
+  };
+}
+
+function heatColor(count) {
+  if (count <= 0) return "#0D1F33";
+  if (count === 1) return "#0A4D3E";
+  if (count <= 3) return "#009E73";
+  if (count <= 6) return "#00E5A0";
+  return "#5CFFD6";
+}
+
+function renderCyberpunkStatsSvg(metrics) {
+  const w = 660;
+  const h = 320;
+  const frame = renderHudFrame({
+    id: "stats",
+    w,
+    h,
+    title: "github_stats",
+    subtitle: `auto-synced ${metrics.syncedDate}`,
+    cut: 18,
+  });
+
+  // Top 3 metric cards (matching reference layout)
+  const cards = [
+    {
+      value: metrics.contributionsLabel,
+      label1: metrics.hasContributions ? "Contributions" : "Original Repos",
+      label2: metrics.hasContributions ? "(Last 12 Months)" : "(Non-Fork)",
+      accent: HUD.neonCyan,
+    },
+    {
+      value: String(metrics.publicRepos),
+      label1: "Public",
+      label2: "Repositories",
+      accent: HUD.neonBlue,
+    },
+    {
+      value: String(metrics.totalStars),
+      label1: "Stars",
+      label2: "Earned",
+      accent: HUD.neonGold,
+    },
+  ];
+
+  const cardBoxes = cards
+    .map((c, idx) => {
+      const x = 24 + idx * 208;
+      const cw = 196;
+      return `
+    <rect x="${x}" y="68" width="${cw}" height="74" rx="10" fill="${HUD.bgInner}" stroke="${c.accent}" stroke-width="1.15" stroke-opacity="0.55"/>
+    <circle cx="${x + 28}" cy="105" r="14" fill="${c.accent}" fill-opacity="0.13" stroke="${c.accent}" stroke-width="1.2" stroke-opacity="0.65"/>
+    <circle cx="${x + 28}" cy="105" r="4.5" fill="${c.accent}"/>
+    <text x="${x + 54}" y="97" fill="${HUD.textPrimary}" font-family="${HUD.fontSans}" font-size="23" font-weight="800">${esc(c.value)}</text>
+    <text x="${x + 54}" y="114" fill="${HUD.textSecondary}" font-family="${HUD.fontSans}" font-size="11.5" font-weight="600">${esc(c.label1)}</text>
+    <text x="${x + 54}" y="128" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="10">${esc(c.label2)}</text>`;
+    })
+    .join("");
+
+  // Bottom-left: Neon emerald contribution dot-matrix (21 cols x 7 rows)
+  const weeks = metrics.heatmapWeeks.slice(-21);
+  const cellSize = 11;
+  const gap = 3.5;
+  const gridX = 28;
+  const gridY = 180;
+
+  let gridRects = "";
+  weeks.forEach((week, col) => {
+    const days = week.contributionDays || [];
+    days.slice(0, 7).forEach((day, row) => {
+      const x = gridX + col * (cellSize + gap);
+      const y = gridY + row * (cellSize + gap);
+      const fill = heatColor(day.contributionCount || 0);
+      gridRects += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="2.5" fill="${fill}"/>`;
+    });
+  });
+
+  // Bottom-right: Neon Donut Chart using exact parametric annular wedge paths
+  // (renders identically across every browser, GitHub camo, and SVG rasterizer)
+  const cx = 422;
+  const cy = 232;
+  const rOuter = 48;
+  const rInner = 34;
+
+  function annularSlicePath(startDeg, endDeg) {
+    const clampedEnd = endDeg - startDeg >= 359.9 ? startDeg + 359.5 : endDeg;
+    const toRad = (deg) => ((deg - 90) * Math.PI) / 180;
+    const a1 = toRad(startDeg);
+    const a2 = toRad(clampedEnd);
+    const largeArc = clampedEnd - startDeg > 180 ? 1 : 0;
+
+    const ox1 = cx + rOuter * Math.cos(a1);
+    const oy1 = cy + rOuter * Math.sin(a1);
+    const ox2 = cx + rOuter * Math.cos(a2);
+    const oy2 = cy + rOuter * Math.sin(a2);
+
+    const ix2 = cx + rInner * Math.cos(a2);
+    const iy2 = cy + rInner * Math.sin(a2);
+    const ix1 = cx + rInner * Math.cos(a1);
+    const iy1 = cy + rInner * Math.sin(a1);
+
+    return `M ${ox1.toFixed(2)} ${oy1.toFixed(2)} A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${ox2.toFixed(2)} ${oy2.toFixed(2)} L ${ix2.toFixed(2)} ${iy2.toFixed(2)} A ${rInner} ${rInner} 0 ${largeArc} 0 ${ix1.toFixed(2)} ${iy1.toFixed(2)} Z`;
+  }
+
+  let currentDeg = 0;
+  const donutSlices = metrics.donutLangs
+    .map((lang) => {
+      const sweep = Math.max(4, (lang.pct / 100) * 360);
+      const gapDeg = metrics.donutLangs.length > 1 ? 2.2 : 0;
+      const start = currentDeg;
+      const end = currentDeg + Math.max(2, sweep - gapDeg);
+      currentDeg += sweep;
+      return `<path d="${annularSlicePath(start, end)}" fill="${lang.color}"/>`;
+    })
+    .join("");
+
+  const legendMarkup = metrics.donutLangs
+    .map((lang, idx) => {
+      const y = 192 + idx * 21;
+      return `
+    <circle cx="496" cy="${y - 4}" r="4.5" fill="${lang.color}"/>
+    <text x="508" y="${y}" fill="${HUD.textPrimary}" font-family="${HUD.fontSans}" font-size="12" font-weight="600">${esc(lang.name)}</text>
+    <text x="634" y="${y}" text-anchor="end" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="11.5">${lang.pct.toFixed(1)}%</text>`;
+    })
+    .join("");
+
+  const body = `
+    ${frame.background}
+    ${cardBoxes}
+
+    <!-- Heatmap Label & Grid -->
+    <text x="28" y="168" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="11">ACTIVITY MATRIX · LAST 21 WEEKS</text>
+    ${gridRects}
+    <text x="28" y="298" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="10">Less</text>
+    <rect x="60" y="289" width="9" height="9" rx="2" fill="#0D1F33"/>
+    <rect x="73" y="289" width="9" height="9" rx="2" fill="#0A4D3E"/>
+    <rect x="86" y="289" width="9" height="9" rx="2" fill="#009E73"/>
+    <rect x="99" y="289" width="9" height="9" rx="2" fill="#00E5A0"/>
+    <rect x="112" y="289" width="9" height="9" rx="2" fill="#5CFFD6"/>
+    <text x="128" y="298" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="10">More</text>
+
+    <!-- Vertical Divider -->
+    <line x1="354" y1="158" x2="354" y2="296" stroke="${HUD.borderDim}" stroke-width="1"/>
+
+    <!-- Donut Chart & Legend -->
+    <text x="376" y="168" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="11">LANGUAGE SHARE</text>
+    ${donutSlices}
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="${HUD.textPrimary}" font-family="${HUD.fontMono}" font-size="15" font-weight="800">${metrics.languageCount}</text>
+    <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${HUD.textMuted}" font-family="${HUD.fontMono}" font-size="9">LANGS</text>
+    ${legendMarkup}
+  `;
+
+  return wrapSvg({
+    w,
+    h,
+    label: `Neon Cyberpunk GitHub Stats for ${USERNAME}`,
+    defs: frame.defs,
+    body,
+  });
+}
+
 function formatMonthYear(isoDate) {
   const date = new Date(isoDate);
   return date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-}
-
-function renderStatsSvg(metrics, theme) {
-  const isDark = theme === "dark";
-  const c = isDark
-    ? {
-        bgStart: "#090D16",
-        bgEnd: "#0E1625",
-        cardBg: "#0C1424",
-        border: "#1E293B",
-        divider: "#1E293B",
-        title: "#F8FAFC",
-        subtitle: "#94A3B8",
-        muted: "#64748B",
-        accent: "#00E5A0",
-        accentSoft: "#0F2928",
-        metricBg: "#0B1322",
-        barTrack: "#1E293B",
-      }
-    : {
-        bgStart: "#FFFFFF",
-        bgEnd: "#F8FAFC",
-        cardBg: "#FFFFFF",
-        border: "#CBD5E1",
-        divider: "#E2E8F0",
-        title: "#0F172A",
-        subtitle: "#475569",
-        muted: "#64748B",
-        accent: "#059669",
-        accentSoft: "#ECFDF5",
-        metricBg: "#F8FAFC",
-        barTrack: "#E2E8F0",
-      };
-
-  const statItems = [
-    { label: "ORIGINAL REPOS", value: String(metrics.originalRepos) },
-    { label: "TOTAL STARS", value: String(metrics.totalStars) },
-    { label: "FOLLOWERS", value: String(metrics.followers) },
-    { label: "LANGUAGES", value: String(metrics.languageCount) },
-  ];
-
-  const statBoxes = statItems
-    .map((item, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = 36 + col * 246;
-      const y = 70 + row * 68;
-      return `
-    <rect x="${x}" y="${y}" width="232" height="56" rx="10" fill="${c.metricBg}" stroke="${c.border}" stroke-width="1"/>
-    <text x="${x + 16}" y="${y + 23}" fill="${c.muted}" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">${escapeXml(item.label)}</text>
-    <text x="${x + 16}" y="${y + 45}" fill="${c.title}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="800">${escapeXml(item.value)}</text>`;
-    })
-    .join("");
-
-  // Segmented language bar (width 560px)
-  const barX = 592;
-  const barY = 78;
-  const barWidth = 568;
-  const barHeight = 14;
-
-  let currentX = barX;
-  const barSegments = metrics.topLanguages
-    .map((lang, idx) => {
-      const isLast = idx === metrics.topLanguages.length - 1;
-      const segW = isLast
-        ? Math.max(0, barX + barWidth - currentX)
-        : Math.max(4, Math.round((lang.pct / 100) * barWidth));
-      const rect = `<rect x="${currentX}" y="${barY}" width="${segW}" height="${barHeight}" fill="${lang.color}"/>`;
-      currentX += segW;
-      return rect;
-    })
-    .join("");
-
-  const legendItems = metrics.topLanguages
-    .map((lang, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = 592 + col * 290;
-      const y = 120 + row * 30;
-      return `
-    <circle cx="${x + 6}" cy="${y - 4}" r="5" fill="${lang.color}"/>
-    <text x="${x + 20}" y="${y}" fill="${c.title}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">${escapeXml(lang.name)}</text>
-    <text x="${x + 258}" y="${y}" text-anchor="end" fill="${c.subtitle}" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="500">${lang.pct.toFixed(1)}%</text>`;
-    })
-    .join("");
-
-  return `<svg width="1200" height="236" viewBox="0 0 1200 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Overview and Language Distribution for ${escapeXml(USERNAME)}">
-  <defs>
-    <linearGradient id="statsBg-${theme}" x1="0" y1="0" x2="1200" y2="236" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="${c.bgStart}"/>
-      <stop offset="100%" stop-color="${c.bgEnd}"/>
-    </linearGradient>
-    <clipPath id="barClip-${theme}">
-      <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="7"/>
-    </clipPath>
-  </defs>
-
-  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="14" fill="url(#statsBg-${theme})" stroke="${c.border}" stroke-width="1.5"/>
-
-  <!-- Left Panel Header -->
-  <circle cx="42" cy="40" r="4.5" fill="${c.accent}"/>
-  <text x="56" y="45" fill="${c.title}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">GitHub Snapshot</text>
-  <text x="514" y="44" text-anchor="end" fill="${c.muted}" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">@${escapeXml(USERNAME)} · since ${escapeXml(metrics.memberSince)}</text>
-  ${statBoxes}
-
-  <!-- Vertical Divider -->
-  <line x1="554" y1="28" x2="554" y2="208" stroke="${c.divider}" stroke-width="1"/>
-
-  <!-- Right Panel Header -->
-  <circle cx="598" cy="40" r="4.5" fill="#38BDF8"/>
-  <text x="612" y="45" fill="${c.title}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Language Distribution</text>
-  <text x="1160" y="44" text-anchor="end" fill="${c.muted}" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5">original repos · auto-synced ${escapeXml(metrics.syncedDate)}</text>
-
-  <!-- Segmented Progress Bar -->
-  <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="7" fill="${c.barTrack}"/>
-  <g clip-path="url(#barClip-${theme})">
-    ${barSegments}
-  </g>
-
-  <!-- Legend -->
-  ${legendItems}
-</svg>
-`;
 }
 
 function buildRecentReposMarkdown(repos) {
@@ -199,14 +288,14 @@ function buildRecentReposMarkdown(repos) {
     const name = `[**${escapeMd(repo.name)}**](${repo.html_url})`;
     const lang = repo.language ? `\`${escapeMd(repo.language)}\`` : "—";
     const desc = repo.description
-      ? escapeMd(repo.description.length > 92 ? `${repo.description.slice(0, 89)}...` : repo.description)
+      ? escapeMd(repo.description.length > 88 ? `${repo.description.slice(0, 85)}...` : repo.description)
       : "Active engineering repository";
     const updated = formatMonthYear(repo.pushed_at);
     return `| ${name} | ${lang} | ${desc} | ${updated} |`;
   });
 
   return [
-    "| Repository | Primary Stack | Summary | Updated |",
+    "| Repository | Stack | Summary | Updated |",
     "| :--- | :--- | :--- | :--- |",
     ...rows,
   ].join("\n");
@@ -220,10 +309,7 @@ function updateReadmeMarkers(readmePath, markerName, content) {
   const startIdx = readme.indexOf(startTag);
   const endIdx = readme.indexOf(endTag);
 
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-    console.warn(`Markers ${startTag} / ${endTag} not found in README.md — skipping README update.`);
-    return;
-  }
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return;
 
   const updated =
     readme.slice(0, startIdx + startTag.length) +
@@ -237,9 +323,10 @@ function updateReadmeMarkers(readmePath, markerName, content) {
 
 async function main() {
   console.log(`Fetching GitHub profile data for @${USERNAME}...`);
-  const [user, repos] = await Promise.all([
+  const [user, repos, gqlCalendar] = await Promise.all([
     ghFetch(`/users/${USERNAME}`),
     ghFetch(`/users/${USERNAME}/repos?per_page=100&type=owner&sort=pushed`),
+    fetchContributionsGraphQL().catch(() => null),
   ]);
 
   const originalRepos = repos.filter(
@@ -248,7 +335,7 @@ async function main() {
 
   const totalStars = originalRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
 
-  // Fetch per-repo byte counts for accurate language distribution
+  // Per-repo language bytes
   const langTotals = new Map();
   const langResponses = await Promise.all(
     originalRepos.map((r) =>
@@ -264,41 +351,56 @@ async function main() {
   }
 
   const sortedLangs = [...langTotals.entries()].sort((a, b) => b[1] - a[1]);
-  const topSlice = sortedLangs.slice(0, 6);
-  const totalTopBytes = topSlice.reduce((sum, [, b]) => sum + b, 0) || 1;
+  const totalBytes = sortedLangs.reduce((sum, [, b]) => sum + b, 0) || 1;
 
-  const topLanguages = topSlice.map(([name, bytes]) => ({
+  // Top 4 languages + "Others" bucket (matches reference donut legend cleanly)
+  const top4 = sortedLangs.slice(0, 4);
+  const othersBytes = sortedLangs.slice(4).reduce((sum, [, b]) => sum + b, 0);
+
+  const donutLangs = top4.map(([name, bytes]) => ({
     name,
-    bytes,
-    pct: (bytes / totalTopBytes) * 100,
+    pct: (bytes / totalBytes) * 100,
     color: LANG_COLORS[name] || "#94A3B8",
   }));
 
+  if (othersBytes > 0) {
+    donutLangs.push({
+      name: "Others",
+      pct: (othersBytes / totalBytes) * 100,
+      color: LANG_COLORS.Others,
+    });
+  }
+
+  const calendar = gqlCalendar || (await buildFallbackHeatmap(originalRepos));
+  const hasContributions = typeof calendar.totalContributions === "number";
   const syncedDate = new Date().toISOString().slice(0, 10);
-  const memberSince = new Date(user.created_at).getUTCFullYear().toString();
 
   const metrics = {
-    originalRepos: originalRepos.length,
+    hasContributions,
+    contributionsLabel: hasContributions ? `${calendar.totalContributions}` : `${originalRepos.length}`,
+    publicRepos: user.public_repos || originalRepos.length,
     totalStars,
-    followers: user.followers || 0,
     languageCount: sortedLangs.length,
-    memberSince,
     syncedDate,
-    topLanguages,
+    heatmapWeeks: calendar.weeks || [],
+    donutLangs,
   };
 
   fs.mkdirSync(path.join(ROOT, "assets"), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, "assets", "stats-dark.svg"), renderStatsSvg(metrics, "dark"), "utf8");
-  fs.writeFileSync(path.join(ROOT, "assets", "stats-light.svg"), renderStatsSvg(metrics, "light"), "utf8");
+  fs.writeFileSync(
+    path.join(ROOT, "assets", "stats-cyberpunk.svg"),
+    renderCyberpunkStatsSvg(metrics),
+    "utf8"
+  );
 
-  const recentTable = buildRecentReposMarkdown(originalRepos);
-  updateReadmeMarkers(path.join(ROOT, "README.md"), "RECENT_REPOS", recentTable);
+  updateReadmeMarkers(path.join(ROOT, "README.md"), "RECENT_REPOS", buildRecentReposMarkdown(originalRepos));
 
-  console.log("Profile assets updated:", {
-    originalRepos: metrics.originalRepos,
+  console.log("Cyberpunk stats synced:", {
+    publicRepos: metrics.publicRepos,
+    originalRepos: originalRepos.length,
     totalStars: metrics.totalStars,
-    followers: metrics.followers,
-    topLanguages: topLanguages.map((l) => `${l.name} (${l.pct.toFixed(1)}%)`),
+    contributions: calendar.totalContributions ?? "fallback-events",
+    donutLangs: donutLangs.map((l) => `${l.name} (${l.pct.toFixed(1)}%)`),
   });
 }
 

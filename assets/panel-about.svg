@@ -1,0 +1,72 @@
+<svg width="540" height="360" viewBox="0 0 540 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="About SVS Sujal">
+  <defs>
+    <linearGradient id="bg-about" x1="0" y1="0" x2="540" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081220"/>
+      <stop offset="55%" stop-color="#07101C"/>
+      <stop offset="100%" stop-color="#0A1727"/>
+    </linearGradient>
+    <radialGradient id="glow-about" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(81 43) scale(351 234)">
+      <stop offset="0%" stop-color="#00F5C4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#00F5C4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line-about" x1="24" y1="0" x2="516" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5C4" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#00D4FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="grid-about" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00F5C4" stroke-width="0.5" stroke-opacity="0.06"/>
+    </pattern>
+    <clipPath id="clip-about">
+      <path d="M 22 4 L 518 4 L 536 22 L 536 338 L 518 356 L 22 356 L 4 338 L 4 22 Z"/>
+    </clipPath>
+  </defs>
+  
+    
+    <path d="M 22 4 L 518 4 L 536 22 L 536 338 L 518 356 L 22 356 L 4 338 L 4 22 Z" fill="none" stroke="#00F5C4" stroke-width="6" stroke-opacity="0.10"/>
+    <path d="M 22 4 L 518 4 L 536 22 L 536 338 L 518 356 L 22 356 L 4 338 L 4 22 Z" fill="none" stroke="#00F5C4" stroke-width="3" stroke-opacity="0.22"/>
+    <g clip-path="url(#clip-about)">
+      <rect width="540" height="360" fill="url(#bg-about)"/>
+      <rect width="540" height="360" fill="url(#grid-about)"/>
+      <rect width="540" height="360" fill="url(#glow-about)"/>
+      
+    <text x="26" y="38" fill="#00F5C4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="700" letter-spacing="0.4">&gt; about_me</text>
+    
+    <rect x="24" y="50" width="492" height="1.5" fill="url(#line-about)"/>
+    </g>
+    <path d="M 22 4 L 518 4 L 536 22 L 536 338 L 518 356 L 22 356 L 4 338 L 4 22 Z" fill="none" stroke="#00F5C4" stroke-width="1.35" stroke-opacity="0.82"/>
+    <path d="M 4 36 L 4 22 L 22 4 L 36 4" fill="none" stroke="#00F5C4" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 504 4 L 518 4 L 536 22 L 536 36" fill="none" stroke="#00F5C4" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 4 324 L 4 338 L 22 356 L 36 356" fill="none" stroke="#00F5C4" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 504 356 L 518 356 L 536 338 L 536 324" fill="none" stroke="#00F5C4" stroke-width="2.4" stroke-linecap="round"/>
+    
+    <g opacity="0.22">
+      <rect x="434" y="272" width="76" height="4" rx="2" fill="#00F5C4"/>
+      <rect x="440" y="283" width="64" height="3" rx="1.5" fill="#00F5C4"/>
+      <rect x="448" y="276" width="4" height="64" fill="#00F5C4"/>
+      <rect x="492" y="276" width="4" height="64" fill="#00F5C4"/>
+      <rect x="470" y="276" width="4" height="8" fill="#00F5C4"/>
+    </g>
+    <text x="26" y="84" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">Computer Science undergraduate at Dayananda Sagar</text>
+    <text x="26" y="106" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">University, Bengaluru — currently working as a</text>
+    <text x="26" y="128" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Technology Intern at Exdion Health.</text>
+
+    <text x="26" y="162" fill="#8BA3BE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">I engineer end-to-end software systems — from</text>
+    <text x="26" y="183" fill="#8BA3BE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">responsive web apps and resilient APIs to cloud</text>
+    <text x="26" y="204" fill="#8BA3BE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">observability pipelines and grounded AI systems.</text>
+
+    
+    <circle cx="35" cy="227.5" r="7" fill="#00F5C4" fill-opacity="0.16" stroke="#00F5C4" stroke-width="1.2"/>
+    <circle cx="35" cy="227.5" r="2.6" fill="#00F5C4"/>
+    <text x="54" y="232" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Bengaluru, India</text>
+    <circle cx="35" cy="255.5" r="7" fill="#00D4FF" fill-opacity="0.16" stroke="#00D4FF" stroke-width="1.2"/>
+    <circle cx="35" cy="255.5" r="2.6" fill="#00D4FF"/>
+    <text x="54" y="260" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Technology Intern @ Exdion Health</text>
+    <circle cx="35" cy="283.5" r="7" fill="#A855F7" fill-opacity="0.16" stroke="#A855F7" stroke-width="1.2"/>
+    <circle cx="35" cy="283.5" r="2.6" fill="#A855F7"/>
+    <text x="54" y="288" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">B.Tech CSE, Dayananda Sagar University (2026)</text>
+    <circle cx="35" cy="311.5" r="7" fill="#00F5C4" fill-opacity="0.16" stroke="#00F5C4" stroke-width="1.2"/>
+    <circle cx="35" cy="311.5" r="2.6" fill="#00F5C4"/>
+    <text x="54" y="316" fill="#00F5C4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">sujalsvs.in</text>
+  
+</svg>

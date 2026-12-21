@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate stats SVGs & sync recent repositories
+      - name: Generate cyberpunk stats SVG & sync recent repositories
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: SVSS13
@@ -31,10 +31,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-dark.svg assets/stats-light.svg README.md
+          git add assets/stats-cyberpunk.svg README.md
           if git diff --cached --quiet; then
             echo "No profile metric changes to commit."
           else
-            git commit -m "chore: sync profile stats and recent activity"
+            git commit -m "chore: sync cyberpunk profile stats and recent activity"
             git push
           fi
