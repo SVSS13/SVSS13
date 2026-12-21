@@ -1,16 +1,17 @@
  <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:080B16,45:102D2B,100:00E5A0&height=190&section=header&text=SVS%20SUJAL&fontSize=55&fontColor=E8FFF6&fontAlignY=38&desc=FULL%20STACK%20SOFTWARE%20ENGINEER%20%7C%20CLOUD%20%7C%20AI%2FML&descAlignY=60&descSize=13&animation=fadeIn" width="100%" />
+<!-- Replace this image with your custom anime developer banner -->
+<img src="assets/anime-developer-banner.png" width="100%" alt="Anime-inspired cyberpunk developer banner" />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2800&pause=900&color=00E5A0&center=true&vCenter=true&width=700&lines=Engineering+Ideas+Into+Working+Systems.;Building+Reliable+Backend+%26+Cloud+Solutions.;Exploring+AI%2C+Agents+%26+Intelligent+Systems.;Always+Building.+Always+Learning." alt="Animated introduction" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=23&duration=2800&pause=900&color=00E5A0&center=true&vCenter=true&width=750&lines=Hey%2C+I'm+Sujal+%F0%9F%91%8B;Full+Stack+Software+Engineer;Cloud+%7C+DevOps+%7C+AI%2FML;Anime+%7C+Gaming+%7C+Coding;Building+Ideas+Into+Working+Systems." alt="Animated introduction" />
 
 <br/>
 
-<a href="https://sujalsvs.in"><img src="https://img.shields.io/badge/PORTFOLIO-00E5A0?style=for-the-badge&logo=googlechrome&logoColor=07110E" /></a>
+**FULL STACK SOFTWARE ENGINEER · CLOUD · AI/ML SYSTEMS**
+
+<a href="https://sujalsvs.in"><img src="https://img.shields.io/badge/PORTFOLIO-00E5A0?style=for-the-badge&logo=googlechrome&logoColor=black" /></a>
 <a href="https://linkedin.com/in/svss13"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="https://github.com/SVSS13"><img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-
-<br/>
 
 <img src="https://komarev.com/ghpvc/?username=SVSS13&style=flat-square&color=00E5A0&label=PROFILE+VISITORS" />
 
@@ -18,7 +19,7 @@
 
 ---
 
-## `01 / ABOUT`
+## `01 // WHO AM I?`
 
 ```yaml
 name: S V S Sujal
@@ -28,152 +29,149 @@ location: Bengaluru, India
 education:
   degree: B.Tech - Computer Science & Engineering
   university: Dayananda Sagar University
-  status: Graduated - 2026
+  graduation: 2026
 
 currently:
   position: Technology Intern
   organization: Exdion Health
 
-engineering_interests:
+interests:
   - Backend Engineering
-  - Cloud Infrastructure & DevOps
-  - AI / ML & LLM Systems
+  - Cloud & DevOps
+  - AI / ML Systems
   - System Design
   - Distributed Systems
-  - Observability & Performance Engineering
+  - Performance Engineering
 
-philosophy: "Understand the system. Engineer the solution."
+outside_work:
+  - Anime
+  - Gaming
+  - Exploring Technology
+
+motto: "Understand. Build. Break. Improve."
 ```
 
-I'm a Computer Science graduate and Technology Intern at **Exdion Health**, interested in building software that goes beyond the interface.
+Hey! I'm Sujal, a Computer Science graduate and Technology Intern at **Exdion Health**.
 
-My work spans enterprise monitoring platforms, backend services, cloud telemetry, AI-powered applications and infrastructure automation.
+I enjoy building software that goes beyond the interface — from responsive applications and backend services to cloud infrastructure, observability platforms and AI-powered systems.
 
-I enjoy understanding how systems behave under real workloads — how data flows, where bottlenecks emerge, how services recover, and how engineering decisions affect reliability.
+I'm particularly interested in understanding how systems work under the hood: how data flows, how services communicate, how applications scale and how engineering decisions influence reliability.
 
-I believe good software isn't just about making something work. It's about making it understandable, dependable and maintainable.
+I believe great engineering is not just about making things work. It's about making them reliable, understandable and maintainable.
 
 ---
 
-## `02 / ENGINEERING STACK`
+## `02 // TECH ARSENAL`
 
 <div align="center">
 
-**LANGUAGES & CORE DEVELOPMENT**
+### Languages
 
 <img src="https://skillicons.dev/icons?i=python,typescript,javascript,java,html,css&theme=dark" />
 
-**FRONTEND & BACKEND**
+### Frontend & Backend
 
 <img src="https://skillicons.dev/icons?i=react,nextjs,vite,nodejs,django,fastapi&theme=dark" />
 
-**DATABASES & DATA SYSTEMS**
+### Databases & Infrastructure
 
-<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis&theme=dark" />
+<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,redis,aws,docker,jenkins,linux,nginx,git,github,cloudflare&theme=dark" />
 
-**CLOUD, DEVOPS & INFRASTRUCTURE**
-
-<img src="https://skillicons.dev/icons?i=aws,docker,jenkins,linux,nginx,git,github,cloudflare&theme=dark" />
-
-**AI / ML & COMPUTER VISION**
+### AI / ML & Computer Vision
 
 <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv&theme=dark" />
 
 </div>
 
-**Additional technologies:** AWS CloudWatch, Cognito, S3, Secrets Manager, Gemini, Groq, Ollama, pgvector, YOLOv8, Scikit-learn, Ansible, Gunicorn and Nginx.
+**Also worked with:** AWS CloudWatch, Cognito, S3, Secrets Manager, Gemini, Groq, Ollama, pgvector, YOLOv8, Scikit-learn, Ansible and Gunicorn.
 
 ---
 
-## `03 / PROFESSIONAL EXPERIENCE`
+## `03 // PROFESSIONAL EXPERIENCE`
 
 ### Technology Intern — Exdion Health
 
-<sub>February 2026 – Present · Bengaluru, India</sub>
+`February 2026 – Present` · Bengaluru, India
 
-Working on enterprise healthcare technology and cloud-based monitoring systems.
+Working on enterprise healthcare technology, cloud monitoring and observability systems.
 
-- Developed full-stack observability dashboards using React, Django REST Framework and PostgreSQL/MySQL.
-- Worked on AWS CloudWatch and S3 telemetry pipelines for monitoring distributed workloads.
+- Developed full-stack monitoring applications using React, Django REST Framework and relational databases.
+- Worked on AWS CloudWatch and S3 telemetry pipelines for distributed workload monitoring.
 - Engineered adaptive log retrieval, aggregation and trend-monitoring workflows.
-- Contributed to multi-tenant analytics, authentication and production workload migration analysis.
-- Worked with Docker, Gunicorn, Nginx and Agile Scrum delivery processes.
+- Contributed to multi-tenant analytics, authentication and production migration analysis.
+- Worked with Docker, Gunicorn, Nginx and Agile Scrum delivery.
 
-*Focus: Enterprise systems · Cloud observability · Backend engineering · Production reliability.*
+**Engineering focus:** Enterprise systems · Backend development · Cloud observability · Production reliability.
 
 ---
 
-## `04 / SELECTED ENGINEERING PROJECTS`
+## `04 // THINGS I'VE BUILT`
 
-### 01. Krikbuzz Live
-**Real-Time Cricket Match Centre with AI**
+### ⚡ Krikbuzz Live — Real-Time Cricket Centre
 
-`Next.js` `React` `TypeScript` `Node.js` `PostgreSQL` `WebSockets` `Gemini`
+`Next.js` `TypeScript` `Node.js` `PostgreSQL` `WebSockets` `Gemini`
 
-A real-time cricket platform featuring a continuously running match simulator, persistent ball sequencing, WebSocket fan-out and replay, predictions, leaderboard, realtime chat and grounded AI match assistance.
+A real-time cricket match centre featuring a continuously running match simulator, persistent ball sequencing, WebSocket fan-out and replay, predictions, leaderboard, fan chat and grounded AI match assistance.
 
-- Designed sequenced ball persistence and reconnect replay.
-- Implemented transactional prediction locking and scoring.
+- Implemented sequenced ball persistence and reconnect replay.
+- Built transactional prediction locking and scoring.
 - Integrated asynchronous AI commentary and data-grounded match Q&A.
 
-[Live Application](https://krikbuzz-live-omega.vercel.app) · [Source Code](https://github.com/SVSS13/krikbuzz-live)
+[Live Demo](https://krikbuzz-live-omega.vercel.app) · [GitHub Repository](https://github.com/SVSS13/krikbuzz-live)
 
-### 02. Agent Network
-**Multi-Agent LLM Relevance Routing Platform**
+### 🧠 Agent Network — Multi-Agent LLM Platform
 
-`FastAPI` `React` `TypeScript` `PostgreSQL` `pgvector` `Redis` `Gemini`
+`FastAPI` `React` `PostgreSQL` `pgvector` `Redis` `Gemini`
 
 A multi-agent platform that routes relevant opportunities between enterprise AI agents using deterministic filtering, vector search and LLM-based relevance evaluation.
 
-- Built an eight-stage relevance-routing pipeline.
-- Implemented Redis-based token bucket controls and deduplication.
+- Designed an eight-stage relevance-routing pipeline.
+- Implemented Redis-based rate controls and deduplication.
 - Added deterministic validation, decision logging and secure authentication.
 
-[Source Code](https://github.com/SVSS13)
+[Explore My Repositories](https://github.com/SVSS13?tab=repositories)
 
-### 03. Linux Hardware Q&A Assistant
-**Privacy-First Local LLM Agent**
+### 🐧 Linux Hardware Q&A Assistant
 
-`Python` `FastAPI` `Ollama` `React` `Linux` `LLM Tool Calling`
+`Python` `FastAPI` `Ollama` `React` `Linux`
 
-An offline Linux assistant that answers hardware and system questions using locally executed, read-only diagnostic tools.
+A privacy-first local LLM assistant that answers Linux hardware and system questions using locally executed diagnostic tools.
 
-- Built typed tools for CPU, memory, storage and hardware discovery.
-- Added answer-grounding verification against actual tool output.
-- Implemented privacy protections, execution restrictions and automated testing.
+- Developed typed, read-only hardware inspection tools.
+- Built answer-grounding verification against actual system output.
+- Implemented privacy protections and automated security testing.
 
-[Source Code](https://github.com/SVSS13)
+[Explore My Repositories](https://github.com/SVSS13?tab=repositories)
 
-### 04. AI Cyberpunk Cloud Platform
-**Personal Full-Stack Engineering Platform**
+### 🌐 AI Cyberpunk Cloud Platform
 
 `React` `Vite` `Django` `Groq` `Docker` `AWS`
 
-A full-stack personal platform combining an interactive frontend, AI assistant, backend APIs, telemetry analytics and automated deployment workflows.
+A personal full-stack cloud platform combining interactive frontend experiences, AI integration, backend APIs, telemetry analytics and automated deployment workflows.
 
-[Portfolio](https://sujalsvs.in)
+[Live Portfolio](https://sujalsvs.in)
 
-### 05. AI-Based Road Hazard Assessment
-**Final-Year Engineering Project**
+### 🛣️ AI-Based Road Hazard Assessment
 
 `Python` `OpenCV` `YOLOv8` `Scikit-learn` `CNN`
 
-Developed a computer vision system for pothole detection and road hazard assessment using image processing, machine learning and camera-based detection.
+A final-year engineering project focused on automated pothole detection and road hazard assessment using computer vision and machine learning.
 
 ---
 
-## `05 / GITHUB ACTIVITY`
+## `05 // GITHUB ACTIVITY`
 
 <div align="center">
 
 <img src="https://github-readme-stats.vercel.app/api?username=SVSS13&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github&include_all_commits=true" width="49%" />
+
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=SVSS13&layout=compact&theme=tokyonight&hide_border=true" width="49%" />
 
-<br/>
+<br/><br/>
 
 <img src="https://streak-stats.demolab.com?user=SVSS13&theme=tokyonight&hide_border=true" width="75%" />
 
-<br/>
+<br/><br/>
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=SVSS13&theme=tokyo-night&hide_border=true&area=true" width="98%" />
 
@@ -181,31 +179,43 @@ Developed a computer vision system for pothole detection and road hazard assessm
 
 ---
 
-## `06 / RECOGNITION & CERTIFICATIONS`
+## `06 // ACHIEVEMENTS & CERTIFICATIONS`
 
-- Galactic Problem Solver — NASA Space Apps Challenge 2024 / ISRO.
-- Linux Foundation Certification — Infosys Springboard.
-- Practical Jenkins CI/CD — Infosys Springboard.
-- Scrum Foundation: Scrum in Action — Infosys Springboard.
-- MATLAB Onramp — MathWorks.
-- Product Management Simulation — EA / Forage.
+- 🏆 Galactic Problem Solver — NASA Space Apps Challenge 2024 / ISRO.
+- 🐧 Linux Foundation Certification — Infosys Springboard.
+- ⚙️ Practical Jenkins CI/CD — Infosys Springboard.
+- 🔄 Scrum Foundation: Scrum in Action — Infosys Springboard.
+- 📊 MATLAB Onramp — MathWorks.
+- 💡 Product Management Simulation — EA / Forage.
 
 ---
 
-## `07 / BEYOND THE TERMINAL`
-
-Outside engineering, I'm an anime enthusiast, technology explorer and someone who enjoys experimenting with new ideas.
-
-I like exploring how things work, taking on challenging projects and learning through building.
+## `07 // BEYOND THE CODE`
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=3500&pause=1000&color=00E5A0&center=true&vCenter=true&width=600&lines=Build+with+curiosity.;Engineer+with+intent.;Keep+learning.+Keep+shipping." alt="Closing animation" />
+<img src="https://media.giphy.com/media/13HgwGsXF0aiGY/giphy.gif" width="230" alt="Anime-inspired coding animation" />
 
-<br/>
+</div>
 
-**"Great engineering is the art of making complexity understandable."**
+When I'm not coding, you'll probably find me:
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00E5A0,50:102D2B,100:080B16&height=120&section=footer" width="100%" />
+- 🎌 Watching anime and exploring manga.
+- 🎮 Gaming and discovering new worlds.
+- 💻 Experimenting with new technologies.
+- 🧩 Exploring how complex systems work.
+- 🚀 Building something just because an idea caught my attention.
+
+I'm a developer by profession, an anime geek by choice and a curious learner by nature.
+
+---
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1000&color=00E5A0&center=true&vCenter=true&width=650&lines=Code+is+my+craft.;Anime+is+my+escape.;Gaming+is+my+adventure.;Engineering+is+my+journey." alt="Closing animation" />
+
+### "The future belongs to those who build it."
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00E5A0,50:102D2B,100:080B16&height=130&section=footer" width="100%" />
 
 </div>
