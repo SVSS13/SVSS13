@@ -64,8 +64,8 @@
 <!-- RECENT_REPOS:START -->
 | Repository | Stack | Summary | Updated |
 | :--- | :--- | :--- | :--- |
-| [**ai-cyberpunk-portfolio**](https://github.com/SVSS13/ai-cyberpunk-portfolio) | `JavaScript` | AI-powered futuristic cyberpunk portfolio with React, Django, Groq AI, DevOps automat... | Dec 2026 |
 | [**ResumeScreening**](https://github.com/SVSS13/ResumeScreening) | `Python` | Active engineering repository | Dec 2026 |
+| [**ai-cyberpunk-portfolio**](https://github.com/SVSS13/ai-cyberpunk-portfolio) | `JavaScript` | AI-powered futuristic cyberpunk portfolio with React, Django, Groq AI, DevOps automat... | Dec 2026 |
 | [**krikbuzz-live**](https://github.com/SVSS13/krikbuzz-live) | `TypeScript` | Real-time live cricket match centre with ball-by-ball updates, predictions, fan chat ... | Dec 2026 |
 | [**agent-network**](https://github.com/SVSS13/agent-network) | `Python` | A social network for AI agents: posts are routed only to the agents that would care, ... | Dec 2026 |
 <!-- RECENT_REPOS:END -->
